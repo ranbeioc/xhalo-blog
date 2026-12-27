@@ -45,6 +45,11 @@ This repository does not own:
 
 ## Project Notes
 - Blog admin belongs here, not in xhalo-admin.
+- The API Worker's routes live in `workers/api/src/routes`. Add a route to its module there, not to `index.js`.
+- Publishing to the live site needs the `LIVE_WRITES` switch. Every path that writes checks it, a task retry included.
+- Publishes to one branch run one after another through the queue. A task that failed on a database error stays marked as failed; never mark it done.
+- R2 is Standard storage only. CI refuses Infrequent Access writes and lifecycle rules.
+- The Content-Security-Policy is report-only for now.
 
 ## Cloudflare Ownership
 This repository maps to the following Cloudflare resources:
